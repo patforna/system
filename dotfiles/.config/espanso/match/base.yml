@@ -44,6 +44,9 @@ matches:
   - trigger: ":dm"
     replace: "~/delete-me/"
 
+  - trigger: ":email"
+    replace: "send me an email when done"
+
   - trigger: ":gh"
     replace: "https://github.com/patforna"
 
