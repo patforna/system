@@ -3,6 +3,9 @@ matches:
   - trigger: ":ask"
     replace: 'If (and only if) you have questions, use the AskUserQuestion tool (multiple times, if necessary)'
 
+  - trigger: ":c"
+    replace: "commit"
+
   - trigger: ":cdhandoff"
     replace: |-
       Lock in the recommended exploration and write the eng handoff.
