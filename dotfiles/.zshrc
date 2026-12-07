@@ -60,7 +60,6 @@ alias rg='rg --hidden --smart-case'
 alias g='rg'
 alias grep='rg'
 alias lg='lazygit'
-alias md='macdown'
 
 # espanso
 alias ea='espanso-add'
