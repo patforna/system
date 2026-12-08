@@ -290,6 +290,7 @@ run_local_checks() {
 
   check_link "${HOME}/.zshrc"                                                    "${DOTFILES}/.zshrc"
   check_link "${HOME}/.tmux.conf"                                                "${DOTFILES}/.tmux.conf"
+  check_link "${HOME}/.vimrc"                                                    "${DOTFILES}/.vimrc"
   check_link "${HOME}/.gitconfig"                                                "${DOTFILES}/.gitconfig"
   check_link "${HOME}/.ssh/config"                                               "${DOTFILES}/.ssh-config"
   check_link "${HOME}/.config/ghostty/config"                                    "${DOTFILES}/.config/ghostty/config"
@@ -624,6 +625,7 @@ run_remote_checks() {
     "dotfiles/.config/starship.toml"
     "dotfiles/.config/atuin/config.toml"
     "dotfiles/.config/btop/btop.conf"
+    "dotfiles/.vimrc"
   )
   for f in "${shared_files[@]}"; do
     filepath="${HOME}/github/system/${f}"

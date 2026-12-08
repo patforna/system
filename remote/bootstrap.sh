@@ -271,6 +271,11 @@ link "$REPO_DIR/dotfiles/.config/gh/config.yml"       "$HOME/.config/gh/config.y
 link "$REPO_DIR/dotfiles/.config/lazygit/config.yml"  "$HOME/.config/lazygit/config.yml"
 link "$REPO_DIR/dotfiles/.config/git/ignore"          "$HOME/.config/git/ignore"
 link "$REPO_DIR/dotfiles/.config/fd/config"           "$HOME/.config/fd/config"
+link "$REPO_DIR/dotfiles/.vimrc"                      "$HOME/.vimrc"
+curl -fsSLo "$HOME/.vim/autoload/plug.vim" --create-dirs \
+  https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+vim -es -u "$HOME/.vimrc" -i NONE -c 'PlugInstall --sync' -c 'qa' || true
+echo "  OK    vim-plug + plugins"
 
 # Claude Code
 mkdir -p "$HOME/.claude/projects"

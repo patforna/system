@@ -51,6 +51,7 @@ echo ""
 echo "--- Shell & Terminal ---"
 link "${PUBLIC}/.zshrc"                            "${HOME}/.zshrc"
 link "${PUBLIC}/.tmux.conf"                        "${HOME}/.tmux.conf"
+link "${PUBLIC}/.vimrc"                            "${HOME}/.vimrc"
 echo ""
 
 # --- Git ---
@@ -105,6 +106,14 @@ echo "--- macOS app configs ---"
 link "${PUBLIC}/vscode-settings.json"              "${HOME}/Library/Application Support/Code/User/settings.json"
 link "${PUBLIC}/vscode-keybindings.json"           "${HOME}/Library/Application Support/Code/User/keybindings.json"
 link "${PUBLIC}/.config/lazygit/config.yml"        "${HOME}/Library/Application Support/lazygit/config.yml"
+echo ""
+
+# --- Vim plugins ---
+echo "--- Vim plugins ---"
+curl -fsSLo "${HOME}/.vim/autoload/plug.vim" --create-dirs \
+  https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+vim -es -u "${HOME}/.vimrc" -i NONE -c 'PlugInstall --sync' -c 'qa' || true
+echo "  OK    vim-plug + plugins"
 echo ""
 
 echo "=== Done ==="
