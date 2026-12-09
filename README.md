@@ -46,7 +46,7 @@ Installs Homebrew, all packages from the Brewfile (formulae, casks, VS Code exte
 | SSH            | [`.ssh-config`](dotfiles/.ssh-config) (uses `Include` for machine-local IP) |
 | Terminal       | [`.config/ghostty/config`](dotfiles/.config/ghostty/config) |
 | Text expander  | [`.config/espanso/`](dotfiles/.config/espanso/) |
-| Editors        | [`vscode-settings.json`](dotfiles/vscode-settings.json), [`vscode-keybindings.json`](dotfiles/vscode-keybindings.json), [`.vimrc`](dotfiles/.vimrc) |
+| Editors        | [`vscode-settings.json`](dotfiles/vscode-settings.json), [`vscode-keybindings.json`](dotfiles/vscode-keybindings.json), [`.vimrc`](dotfiles/.vimrc) (plugins via vim-plug) |
 | Prompt         | [`.config/starship.toml`](dotfiles/.config/starship.toml) |
 | History        | [`.config/atuin/config.toml`](dotfiles/.config/atuin/config.toml) |
 | Monitor        | [`.config/btop/btop.conf`](dotfiles/.config/btop/btop.conf) |

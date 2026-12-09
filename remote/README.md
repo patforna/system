@@ -30,6 +30,7 @@ The `dev-up` and `dev-down` scripts for managing the droplet lifecycle live in `
 | GitHub releases | actionlint, fzf, delta, lazygit, eza, stylua |
 | curl installers | just, starship, atuin, zoxide, uv, bun |
 | git clone | TPM (tmux plugin manager) + plugins |
+| curl + vim | vim-plug + plugins (from shared `dotfiles/.vimrc`) |
 | uv tool | rumdl (markdown lint for TAD `check-all`) |
 | symlinks | CLI tools from `scripts/` → `~/.local/bin` (so non-interactive `just`/harness resolve them) |
 | playwright | chromium e2e system libs (TAD frontend) |
