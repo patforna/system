@@ -3,6 +3,16 @@ matches:
   - trigger: ":ask"
     replace: 'If (and only if) you have questions, use the AskUserQuestion tool (multiple times, if necessary)'
 
+  - trigger: ":cadj"
+    replace: |-
+      rows, cols = len(grid), len(grid[0])
+
+              def adjacents(r, c):
+                  for dr, dc in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
+                      nr, nc = r + dr, c + dc
+                      if 0 <= nr < rows and 0 <= nc < cols:
+                          yield nr, nc
+
   - trigger: ":cdhandoff"
     replace: |-
       Lock in the recommended exploration and write the eng handoff.
