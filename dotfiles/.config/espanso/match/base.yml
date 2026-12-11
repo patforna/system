@@ -13,6 +13,9 @@ matches:
                       if 0 <= nr < rows and 0 <= nc < cols:
                           yield nr, nc
 
+  - trigger: ":cdeq"
+    replace: "from collections import deque"
+
   - trigger: ":cdhandoff"
     replace: |-
       Lock in the recommended exploration and write the eng handoff.
