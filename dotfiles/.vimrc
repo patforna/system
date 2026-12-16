@@ -15,7 +15,7 @@ let mapleader = ' '
 set hidden                          " switch buffers without saving first
 set ignorecase smartcase hlsearch   " case-insensitive unless capitals; highlight matches
 set shortmess-=S                    " show [n/N] search count
-set number relativenumber           " absolute current line, relative elsewhere
+set number                          " absolute line numbers
 set splitright splitbelow           " new splits open right / below
 set mouse=a                         " defaults.vim only enables it for xterm*
 set ttimeoutlen=50                  " snappy Esc, still safe over SSH
