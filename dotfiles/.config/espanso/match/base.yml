@@ -60,6 +60,9 @@ matches:
   - trigger: ":email"
     replace: "send me an email when done"
 
+  - trigger: ":ewd"
+    replace: "email me when done"
+
   - trigger: ":gh"
     replace: "https://github.com/patforna"
 
