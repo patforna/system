@@ -84,6 +84,9 @@ matches:
   - trigger: ":nn"
     replace: "no nitpicking"
 
+  - trigger: ":ott"
+    replace: "other than that"
+
   - trigger: ":pi"
     replace: "def __init__(self):"
 
