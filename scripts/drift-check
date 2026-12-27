@@ -294,6 +294,7 @@ run_local_checks() {
   check_link "${HOME}/.gitconfig"                                                "${DOTFILES}/.gitconfig"
   check_link "${HOME}/.ssh/config"                                               "${DOTFILES}/.ssh-config"
   check_link "${HOME}/.config/ghostty/config"                                    "${DOTFILES}/.config/ghostty/config"
+  check_link "${HOME}/.config/rex/init.lua"                                      "${DOTFILES}/.config/rex/init.lua"
   check_link "${HOME}/.config/espanso"                                           "${DOTFILES}/.config/espanso"
   check_link "${HOME}/.config/starship.toml"                                     "${DOTFILES}/.config/starship.toml"
   check_link "${HOME}/.config/atuin/config.toml"                                 "${DOTFILES}/.config/atuin/config.toml"
