@@ -34,6 +34,7 @@ rex.bind("ctrl+j>shift+'", "pane.split", { direction = "down" })
 rex.bind("ctrl+j>shift+5", "pane.split", { direction = "right" })
 rex.bind("ctrl+j>c", "client.tab.new")
 rex.bind("ctrl+j>shift+1", "pane.move_to_new_tab")
+rex.bind("ctrl+j>z", "pane.zoom")
 rex.bind("ctrl+j>shift+\\", "pane.balance")
 rex.bind("ctrl+j>shift+-", "pane.balance")
 
