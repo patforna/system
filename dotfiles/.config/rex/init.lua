@@ -37,7 +37,7 @@ rex.bind("ctrl+j>shift+1", "pane.move_to_new_tab")
 rex.bind("ctrl+j>z", "pane.zoom")
 rex.bind("ctrl+j>shift+\\", "pane.balance")
 rex.bind("ctrl+j>shift+-", "pane.balance")
-rex.bind("ctrl+j>e", "pane.balance")
+rex.bind("ctrl+j>shift+e", "pane.balance")
 
 -- Cycle and move tabs
 rex.bind("ctrl+j>n", "client.tab.next")
