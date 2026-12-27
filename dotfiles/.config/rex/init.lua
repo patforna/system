@@ -8,6 +8,12 @@ rex.bind("ctrl+j>h", "pane.focus", { direction = "left" })
 rex.bind("ctrl+j>j", "pane.focus", { direction = "down" })
 rex.bind("ctrl+j>k", "pane.focus", { direction = "up" })
 rex.bind("ctrl+j>l", "pane.focus", { direction = "right" })
+rex.bind("ctrl+j>left", "pane.focus", { direction = "left" })
+rex.bind("ctrl+j>down", "pane.focus", { direction = "down" })
+rex.bind("ctrl+j>up", "pane.focus", { direction = "up" })
+rex.bind("ctrl+j>right", "pane.focus", { direction = "right" })
+rex.bind("ctrl+j>o", "pane.focus_next")
+rex.bind("ctrl+j>;", "client.navigate.back")
 
 -- Resize panes
 rex.bind("ctrl+j>shift+h", "pane.resize", { amount = 5, direction = "left" })
@@ -38,6 +44,11 @@ rex.bind("ctrl+j>z", "pane.zoom")
 rex.bind("ctrl+j>shift+\\", "pane.balance")
 rex.bind("ctrl+j>shift+-", "pane.balance")
 rex.bind("ctrl+j>shift+e", "pane.balance")
+rex.bind("ctrl+j>x", "pane.close")
+rex.bind("ctrl+j>shift+7", "client.tab.close")
+rex.bind("ctrl+j>shift+2", "pane.move_to_tab")
+rex.bind("ctrl+j>shift+[", "pane.move", { direction = "left" })
+rex.bind("ctrl+j>shift+]", "pane.move", { direction = "right" })
 
 -- Cycle and move tabs
 rex.bind("ctrl+j>n", "client.tab.next")
@@ -45,9 +56,91 @@ rex.bind("ctrl+j>p", "client.tab.previous")
 rex.bind("ctrl+j>shift+,", "client.tab.move", { direction = "backward" })
 rex.bind("ctrl+j>shift+.", "client.tab.move", { direction = "forward" })
 
--- Copy mode
-rex.bind("ctrl+j>esc", "pane.copy_mode.enter")
+-- Go to tab by number
+for i = 1, 9 do
+  rex.bind("ctrl+j>" .. i, "client.tab.goto", { index = i })
+end
 
--- Clear screen, reload config
-rex.bind("ctrl+j>shift+c", "pane.send_key", { key = "ctrl+l" })
+-- Sessions, search, rename
+rex.bind("ctrl+j>s", "session.switch")
+rex.bind("ctrl+j>shift+9", "session.previous")
+rex.bind("ctrl+j>shift+0", "session.next")
+rex.bind("ctrl+j>w", "pane.go_to")
+rex.bind("ctrl+j>f", "pane.go_to")
+rex.bind("ctrl+j>,", "client.tab.rename")
+rex.bind("ctrl+j>shift+4", "session.rename")
+rex.bind("ctrl+j>.", "pane.rename")
+
+-- Panes of the current tab, numbered as in tmux: left to right, top to bottom, from 1
+local function tab_panes()
+  local view, err = rex.session.view{}
+  if view == nil then error(err, 0) end
+  local panes = {}
+  local function walk(node, labels)
+    if node.split then
+      walk(node.split.before, labels)
+      walk(node.split.after, labels)
+    else
+      panes[#panes + 1] = { id = node.block_id, label = labels[node.block_id] }
+    end
+  end
+  for _, window in ipairs(view.windows) do
+    if window.window_id == view.active_window_id then
+      for _, layer in ipairs(window.layers) do
+        if layer.kind == "tiled" then
+          local labels = {}
+          for _, block in ipairs(layer.blocks) do labels[block.block_id] = block.label end
+          walk(layer.layout, labels)
+        end
+      end
+    end
+  end
+  return panes
+end
+
+-- Jump to a pane by number: q, then the number
+rex.action{
+  name  = "focus_pane",
+  title = "Go to Pane by Number",
+  args  = { index = "integer" },
+  run   = function(ctx, args)
+    local pane = tab_panes()[args.index]
+    if pane == nil then return end
+    local _, err = rex.session.focus_block{ block_id = pane.id }
+    if err ~= nil then error(err, 0) end
+  end,
+}
+for i = 1, 9 do
+  rex.bind("ctrl+j>q>" .. i, "focus_pane", { index = i })
+end
+
+-- Pick a pane of the current tab by name, then zoom it
+rex.action{
+  name  = "pick_pane",
+  title = "Pick Pane and Zoom…",
+  run   = function(ctx, args)
+    local items = {}
+    for i, pane in ipairs(tab_panes()) do
+      local name = pane.label
+      if name == nil or name == "" or name == "shell" then
+        local result = rex.block.call("com.superlogical.terminal", "title", { block_id = pane.id })
+        if result and result.title and result.title ~= "" then name = result.title end
+      end
+      items[i] = { id = pane.id, title = i .. ": " .. (name or "shell"), icon = "terminal" }
+    end
+    local id = rex.ui.pick{ title = "Pick pane", items = items }
+    if id == nil then return end
+    local _, err = rex.session.zoom_block{ block_id = id, zoom = true }
+    if err ~= nil then error(err, 0) end
+  end,
+}
+rex.bind("ctrl+j>e", "pick_pane")
+
+-- Copy mode, paste
+rex.bind("ctrl+j>esc", "pane.copy_mode.enter")
+rex.bind("ctrl+j>[", "pane.copy_mode.enter")
+rex.bind("ctrl+j>]", "pane.paste")
+
+-- Clear screen and scrollback, reload config
+rex.bind("ctrl+j>shift+c", "com.superlogical.terminal.clear")
 rex.bind("ctrl+j>r", "client.config.reload")
