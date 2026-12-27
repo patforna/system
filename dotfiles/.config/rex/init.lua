@@ -98,20 +98,48 @@ local function tab_panes()
   return panes
 end
 
--- Jump to a pane by number: q, then the number
+-- Pane numbers: q shows them in the pane headers for 2 seconds, a number jumps to that pane.
+-- The numbers are temporary pane labels; sleep is the timer, as config Lua has no other.
+local numbers_shown
+rex.action{
+  name  = "show_pane_numbers",
+  title = "Show Pane Numbers",
+  run   = function(ctx, args)
+    if numbers_shown then return end
+    local panes = tab_panes()
+    local _, err = rex.call("client.perform", { client_id = ctx.client_id, action = "client.mode.enter", args = { name = "panes", once = true } })
+    if err ~= nil then error(err, 0) end
+    local shown = { timer = rex.exec.start{ "/bin/sleep", "2" } }
+    numbers_shown = shown
+    for i, pane in ipairs(panes) do
+      rex.session.set_block_label{ block_id = pane.id, label = tostring(i) }
+    end
+    if shown.timer then shown.timer:wait() end
+    for _, pane in ipairs(panes) do
+      rex.session.set_block_label{ block_id = pane.id, label = pane.label }
+    end
+    numbers_shown = nil
+    if not shown.picked then rex.call("client.perform", { client_id = ctx.client_id, action = "client.mode.exit" }) end
+  end,
+}
 rex.action{
   name  = "focus_pane",
   title = "Go to Pane by Number",
   args  = { index = "integer" },
   run   = function(ctx, args)
+    if numbers_shown then
+      numbers_shown.picked = true
+      if numbers_shown.timer then numbers_shown.timer:kill() end
+    end
     local pane = tab_panes()[args.index]
     if pane == nil then return end
     local _, err = rex.session.focus_block{ block_id = pane.id }
     if err ~= nil then error(err, 0) end
   end,
 }
+rex.bind("ctrl+j>q", "show_pane_numbers")
 for i = 1, 9 do
-  rex.bind("ctrl+j>q>" .. i, "focus_pane", { index = i })
+  rex.bind("panes/" .. i, "focus_pane", { index = i })
 end
 
 -- Pick a pane of the current tab by name, then zoom it

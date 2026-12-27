@@ -92,7 +92,7 @@ Usage data is fetched from Anthropic's OAuth endpoint using Claude Code's own cr
 
 [Rex](https://www.superlogical.com/rex/docs) is a terminal app with a built-in multiplexer, on trial since 27 Dec 2026 next to Ghostty + tmux. The two setups are independent: neither sees the other's sessions, and `.tmux.conf` and the Ghostty config are unchanged. How to use it day to day: Notion page `🖥️ tools --help`, section 14.
 
-- **Config**: [`init.lua`](dotfiles/.config/rex/init.lua), the `ctrl+j` bindings carried over from `.tmux.conf`, plus the tmux built-in keys that Rex can match. Two are custom Lua actions: `ctrl+j q` then a number jumps to a pane, `ctrl+j e` picks a pane and zooms it. A key changed in one file has to be changed in the other by hand. Rex doesn't watch the file: run `rex config check`, then `rex config reload` (or press `ctrl+j r`).
+- **Config**: [`init.lua`](dotfiles/.config/rex/init.lua), the `ctrl+j` bindings carried over from `.tmux.conf`, plus the tmux built-in keys that Rex can match. Two are custom Lua: `ctrl+j q` shows pane numbers in the headers for two seconds (press one to jump), `ctrl+j e` picks a pane and zooms it. A key changed in one file has to be changed in the other by hand. Rex doesn't watch the file: run `rex config check`, then `rex config reload` (or press `ctrl+j r`).
 - **App settings** (theme, fonts, notifications, quick terminal) are set in the app and not tracked here.
 - **CLI**: `rex` is on `$PATH` only in terminals opened by Rex.
 - **Claude Code**: `rex skill setup` installs a skill (`~/.claude/skills/rex`) and a session-start hook in `~/.claude/settings.json`; `rex skill remove` undoes both. Neither is tracked here.
