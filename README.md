@@ -15,7 +15,7 @@ Brewfile               # brew packages, casks, VS Code extensions, uv tools, Mac
 
 ## Stack
 
-**Terminal:** Ghostty, zsh, tmux, starship, vim
+**Terminal:** Ghostty, zsh, tmux, starship, vim; [Rex](#rex) on trial alongside Ghostty + tmux
 
 **Tools:** ripgrep, fd, fzf, eza, bat, delta, lazygit, zoxide, atuin, btop
 
@@ -87,6 +87,16 @@ Usage data is fetched from Anthropic's OAuth endpoint using Claude Code's own cr
 | `drift-check`         | Detect untracked system state and Mac ↔ Linux config divergence. Two surfaces: `--local` (Brewfile, casks, apps, symlinks…) runs roughly weekly via the reconciler as an informational nudge; `--remote` (Mac dotfiles vs `remote/`) runs as a gate in `dev-up`/`bootstrap.sh`. No mode = both. `--notify` emails the list and exits 0 (no autofix) — and only when the drift set changed since the last notification; otherwise exits 1 on drift. |
 | `dev-up` / `dev-down` | Bring the remote dev droplet up/down and sync local SSH config. |
 | `claude-vanilla`      | Clean Claude Code (e.g. for live AI pairing interviews): separate profile in `~/.claude-vanilla`, no global CLAUDE.md, memory, plugins or connectors. Links the kit repo [`claude-vanilla`](../claude-vanilla) (`/bootstrap` skill and repo templates) into the profile on every start; setup and usage are in that repo's README. |
+
+## Rex
+
+[Rex](https://www.superlogical.com/rex/docs) is a terminal app with a built-in multiplexer, on trial since 27 Dec 2026 next to Ghostty + tmux. The two setups are independent: neither sees the other's sessions, and `.tmux.conf` and the Ghostty config are unchanged. How to use it day to day: Notion page `🖥️ tools --help`, section 14.
+
+- **Config**: [`init.lua`](dotfiles/.config/rex/init.lua), the `ctrl+j` bindings carried over from `.tmux.conf`. A key changed in one file has to be changed in the other by hand. Rex doesn't watch the file: run `rex config check`, then `rex config reload` (or press `ctrl+j r`).
+- **App settings** (theme, fonts, notifications, quick terminal) are set in the app and not tracked here.
+- **CLI**: `rex` is on `$PATH` only in terminals opened by Rex.
+- **Claude Code**: `rex skill setup` installs a skill (`~/.claude/skills/rex`) and a session-start hook in `~/.claude/settings.json`; `rex skill remove` undoes both. Neither is tracked here.
+- **Install**: direct download, updates itself. There is no Homebrew cask, so it is listed in [`manual-apps.conf`](scripts/manual-apps.conf).
 
 ## Dagu workflows
 
