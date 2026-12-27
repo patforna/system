@@ -65,8 +65,6 @@ end
 rex.bind("ctrl+j>s", "session.switch")
 rex.bind("ctrl+j>shift+9", "session.previous")
 rex.bind("ctrl+j>shift+0", "session.next")
-rex.bind("ctrl+j>w", "pane.go_to")
-rex.bind("ctrl+j>f", "pane.go_to")
 rex.bind("ctrl+j>,", "client.tab.rename")
 rex.bind("ctrl+j>shift+4", "session.rename")
 rex.bind("ctrl+j>.", "pane.rename")
@@ -163,6 +161,57 @@ rex.action{
   end,
 }
 rex.bind("ctrl+j>e", "pick_pane")
+
+-- Every tab in every session, as in tmux's choose-tree. Rex's own pane.go_to refuses to
+-- run in 1.0.2 ("isn't available here right now"). Config Lua can only view its own
+-- session, so this asks the rex command.
+local rex_cli = os.getenv("HOME")
+  .. "/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex"
+local function rex_json(...)
+  local result, err = rex.exec({ rex_cli, ... }, { timeout = 5 })
+  if result == nil then error(err, 0) end
+  if not result.ok then error(result.stderr, 0) end
+  return rex.json.decode(result.stdout)
+end
+local function all_tabs()
+  local list, err = rex.call("session.list")
+  if list == nil then error(err, 0) end
+  local tabs = {}
+  for _, session in ipairs(list.sessions) do
+    local view = rex_json("session", "inspect", session.session_id, "--json")
+    for _, window in ipairs(type(view.windows) == "table" and view.windows or {}) do
+      local name = window.label
+      if name:match("^Window %x+$") then
+        local title = rex_json("block", "call", "-s", session.session_id, "-b", window.focused_block_id, "title").title
+        if title and title ~= "" then name = title end
+      end
+      tabs[#tabs + 1] = { session = session, window = window, title = session.label .. ": " .. name }
+    end
+  end
+  return tabs
+end
+
+rex.action{
+  name  = "pick_tab",
+  title = "Go to Tab…",
+  run   = function(ctx, args)
+    local tabs, items = all_tabs(), {}
+    for i, tab in ipairs(tabs) do
+      items[i] = { id = tostring(i), title = tab.title, icon = "terminal" }
+    end
+    local id = rex.ui.pick{ title = "Go to tab", items = items }
+    if id == nil then return end
+    local tab = tabs[tonumber(id)]
+    local _, err = rex.call("client.perform", {
+      client_id = ctx.client_id,
+      action    = "session.select",
+      args      = { session_id = tab.session.session_id, window_id = tab.window.window_id },
+    })
+    if err ~= nil then error(err, 0) end
+  end,
+}
+rex.bind("ctrl+j>w", "pick_tab")
+rex.bind("ctrl+j>f", "pick_tab")
 
 -- Copy mode, paste
 rex.bind("ctrl+j>esc", "pane.copy_mode.enter")
