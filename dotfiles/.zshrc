@@ -65,12 +65,14 @@ alias lg='lazygit'
 alias ea='espanso-add'
 alias es='espanso-show'
 
-# eza
+# eza (interactive only: without a path it waits on a non-terminal stdin, which hangs Claude Code's shells)
+if [[ -o interactive ]]; then
 alias ls="eza --group-directories-first --icons=auto"
 alias la="eza -la --group-directories-first --icons=auto"
 alias lt='eza --tree --level=2 --group-directories-first --icons=auto --all'
 alias lls='eza -l --sort=size --total-size'
 alias llm='eza -l --sort=modified'
+fi
 
 # zoxide
 alias j='z'
